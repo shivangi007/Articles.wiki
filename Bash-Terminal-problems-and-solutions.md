@@ -7,25 +7,25 @@ For the longest time, I have been scared to use the terminal (Bash before that) 
     
       a. we have another non brew installation of the same software (different version maybe) and because it was manually installed, there are files which `brew uninstall` wouldn't clean up. One thing that made me run around like crazy in all my new instalaltions was the dangling files(not symlinked) which were not pointing to any particular installation. In this case, we have to manually clean up the physical files from the disk and change any PATH declaration that may have been done. A good way of doing that is grepping the files by the name of the software , 
 
-      `ps aux | grep 'name' will give you everything in the system. `
+      `ps aux | grep 'name' `will give you everything in the system. 
 
       b. another sceanrio is when you have installed the right soiftware but missed a dependeny, in case of node and nvm (I had this situation where I had nvm from another installation and when I tried to install node it conflicted with an existing nvm installation. ) In this scenario, your only option is to strip the depending software and install all over again on a clean slate (make sure you take care of point a). It is possible that you may have an installation that has not symlinked the dependent files. 
 
       c. Mostly, the messiest situation according to me is to have two different versions of the same software, while this is pretty straight forward as long as you tag them differently and use the right path. It can get rather messy and confuse your system to never do what you want it to do, afterall, if things worked perfectly, how would our companies bill the insurances. Here is a rather messy example that i am using from personal life, needed to have two versions of mysql (5.6 and 5.7 beacuse of JAVA dependency) 
 
-     ```  start with one version of mysql 
+       start with one version of mysql 
 
-       brew install mysql@5.7
+     `  brew install mysql@5.7`
 
        then do the old version of mysql (5.6)
 
-       brew install mysql@5.6
+     `  brew install mysql@5.6`
 
        lets say we want to unlink one version to be tagged as something
 
-       brew unlink mysql (note: at this point it is looking at mysql 5.6) 
+     `  brew unlink mysql `(note: at this point it is looking at mysql 5.6) 
 
-       brew switch mysql56 5.6.43```
+     `  brew switch mysql56 5.6.43`
 
        this is going to make sure that when you call mysql it switches to 5.6, once we are ready to work with the other one, we simply unlink this one. 
 
