@@ -1,0 +1,2 @@
+
+This space is mostly for articles which can help other developers with certain issues or just give them a heads up. For now, I only have articles, but I might be adding snippets of code to this repo, maybe heading towards something. Giving back to the community. 
